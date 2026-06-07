@@ -18,6 +18,12 @@ def test_base_get():
         base.get("test")
 
 
+def test_redis_cache_falls_back_to_memory_cache_when_redis_missing(monkeypatch):
+    monkeypatch.setattr(cache, "Redis", None)
+    c = cache.RedisCache(timeout=10)
+    assert isinstance(c, cache.InMemoryCache)
+
+
 class TestSqliteCache:
     def test_in_memory(self):
         with pytest.raises(ValueError):

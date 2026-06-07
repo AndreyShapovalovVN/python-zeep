@@ -140,6 +140,26 @@ Changing the SqliteCache settings can be done via:
 Another option is to use the InMemoryCache backend.  It internally uses a
 global dict to store urls with the corresponding content.
 
+For shared or multi-process deployments you can use the RedisCache backend:
+
+.. code-block:: python
+
+    from redis import Redis
+    from zeep import Client
+    from zeep.cache import RedisCache
+    from zeep.transports import Transport
+
+    redis_client = Redis.from_url('redis://localhost:6379/0')
+    cache = RedisCache(path=redis_client, timeout=3600)
+    transport = Transport(cache=cache)
+    client = Client(
+        'http://www.webservicex.net/ConvertSpeed.asmx?WSDL',
+        transport=transport,
+    )
+
+The ``path`` argument accepts either a Redis URL string or an existing
+``redis.Redis`` client instance.
+
 
 HTTP Authentication
 -------------------
